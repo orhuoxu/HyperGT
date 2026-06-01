@@ -1,0 +1,21 @@
+python train_contrast_dy.py --device 0 --dataset pubmed --hops 7 --num_structure_supernodes 10  --hidden_dim 512 --n_heads 8 --seed 345 --n_layers 1  --number_nerb 58 --batch_size 2000
+
+python train_contrast_dy.py --device 0 --dataset corafull --hops 5 --num_structure_supernodes 20  --hidden_dim 512 --n_heads 8 --seed 123 --n_layers 1  --number_nerb 50 --batch_size 2000
+
+python train_contrast_dy.py --device 0 --dataset cs --hops 7 --num_structure_supernodes 20  --hidden_dim 512 --n_heads 8 --seed 345 --n_layers 3  --number_nerb 60 --batch_size 2000
+
+python train_contrast_dy.py --device 0 --dataset photo --hops 3 --num_structure_supernodes 10  --hidden_dim 512 --n_heads 8 --seed 345 --n_layers 1  --number_nerb 30 --batch_size 2000
+
+python train_contrast_dy.py --device 0 --dataset physics --hops 8 --num_structure_supernodes 30  --hidden_dim 128 --n_heads 16 --seed 123 --n_layers 3  --number_nerb 50 --batch_size 2000
+
+python train_contrast_dy.py --device 0 --dataset reddit --hops 12 --num_structure_supernodes 400  --hidden_dim 512 --n_heads 1 --seed 234 --n_layers 1  --number_nerb 80 --batch_size 2000
+
+python train_contrast_dy.py --device 0 --dataset aminer --hops 20 --num_structure_supernodes 100  --hidden_dim 512 --n_heads 16 --seed 345 --n_layers 3  --number_nerb 40 --batch_size 2000
+
+python train_contrast_dy.py --device 0 --dataset Amazon2M --hops 20 --num_structure_supernodes 150  --hidden_dim 512 --n_heads 1 --seed 456 --n_layers 1  --number_nerb 80 --batch_size 2000
+
+python train_contrast.py --device 0 --dataset actor --hops 3 --num_structure_supernodes 10  --hidden_dim 512 --n_heads 8 --seed 127 --n_layers 1  --number_nerb 11 --batch_size 2000
+
+python train_contrast.py --device 0 --dataset squirrel --hops 5 --num_structure_supernodes 10  --hidden_dim 512 --n_heads 8 --seed 107 --n_layers 1  --number_nerb 40 --batch_size 2000
+
+
