@@ -194,4 +194,4 @@ dependencies:
       - torch-sparse==0.6.17+pt20cu117
       - tqdm==4.67.1
       - tzdata==2025.2
-prefix: /home/users/zouxinzhi/.conda/envs/vcr-graphormer
+prefix: /home/users/zouxinzhi/.conda/envs/HyperGT

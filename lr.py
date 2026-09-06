@@ -1,8 +1,19 @@
 from torch.optim.lr_scheduler import _LRScheduler
 
+
 class PolynomialDecayLR(_LRScheduler):
 
-    def __init__(self, optimizer, warmup_updates, tot_updates, lr, end_lr, power, last_epoch=-1, verbose=False):
+    def __init__(
+        self,
+        optimizer,
+        warmup_updates,
+        tot_updates,
+        lr,
+        end_lr,
+        power,
+        last_epoch=-1,
+        verbose=False,
+    ):
         self.warmup_updates = warmup_updates
         self.tot_updates = tot_updates
         self.lr = lr

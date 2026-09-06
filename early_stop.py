@@ -6,22 +6,36 @@ import numpy as np
 
 from torch.nn import Module
 
+
 class StopVariable(Enum):
     LOSS = auto()
     ACCURACY = auto()
     NONE = auto()
 
+
 class Best(Enum):
     RANKED = auto()
     ALL = auto()
 
-def Stop_args(patience = 100, max_epochs=2000):
-    return dict(stop_varnames=[StopVariable.ACCURACY, StopVariable.LOSS], patience=patience, max_epochs=max_epochs, remember=Best.RANKED)
+
+def Stop_args(patience=100, max_epochs=2000):
+    return dict(
+        stop_varnames=[StopVariable.ACCURACY, StopVariable.LOSS],
+        patience=patience,
+        max_epochs=max_epochs,
+        remember=Best.RANKED,
+    )
+
 
 class EarlyStopping:
     def __init__(
-            self, model: Module, stop_varnames: List[StopVariable],
-            patience: int = 10, max_epochs: int = 200, remember: Best = Best.ALL):
+        self,
+        model: Module,
+        stop_varnames: List[StopVariable],
+        patience: int = 10,
+        max_epochs: int = 200,
+        remember: Best = Best.ALL,
+    ):
         self.model = model
         self.comp_ops = []
         self.stop_vars = []
@@ -44,31 +58,35 @@ class EarlyStopping:
         self.best_state = None
 
     def check(self, values: List[np.floating], epoch: int) -> bool:
-        checks = [self.comp_ops[i](val, self.best_vals[i])
-                  for i, val in enumerate(values)]
+        checks = [
+            self.comp_ops[i](val, self.best_vals[i]) for i, val in enumerate(values)
+        ]
         if any(checks):
             self.best_vals = np.choose(checks, [self.best_vals, values])
             self.patience = self.max_patience
 
             comp_remembered = [
-                    self.comp_ops[i](val, self.remembered_vals[i])
-                    for i, val in enumerate(values)]
+                self.comp_ops[i](val, self.remembered_vals[i])
+                for i, val in enumerate(values)
+            ]
             if self.remember is Best.ALL:
                 if all(comp_remembered):
                     self.best_epoch = epoch
                     self.remembered_vals = copy.copy(values)
                     self.best_state = {
-                            key: value.cpu() for key, value
-                            in self.model.state_dict().items()}
+                        key: value.cpu()
+                        for key, value in self.model.state_dict().items()
+                    }
             elif self.remember is Best.RANKED:
                 for i, comp in enumerate(comp_remembered):
                     if comp:
-                        if not(self.remembered_vals[i] == values[i]):
+                        if not (self.remembered_vals[i] == values[i]):
                             self.best_epoch = epoch
                             self.remembered_vals = copy.copy(values)
                             self.best_state = {
-                                    key: value.cpu() for key, value
-                                    in self.model.state_dict().items()}
+                                key: value.cpu()
+                                for key, value in self.model.state_dict().items()
+                            }
                             # print('**********')
                             break
                         # else:
